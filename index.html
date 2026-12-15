@@ -212,6 +212,7 @@
     </section>
   </main>
 
+  <script src="js/movie-media.js"></script>
   <script>
     const generationRanges = {
       1: [1, 151],
@@ -311,7 +312,7 @@
 
       const response = await fetch("data/search-index.json");
       if (!response.ok) throw new Error("Search index unavailable");
-      searchIndex = await response.json();
+      searchIndex = (await response.json()).map(withMovieMedia);
       return searchIndex;
     }
 
