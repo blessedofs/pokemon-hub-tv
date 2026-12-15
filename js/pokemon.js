@@ -179,7 +179,7 @@ async function renderAppearances(pokemonName) {
 
     if (!response.ok) throw new Error();
 
-    const appearances = await response.json();
+    const appearances = (await response.json()).map(withMovieMedia);
 
     if (!appearances.length) {
       $("appearanceCount").textContent = "0 added";
